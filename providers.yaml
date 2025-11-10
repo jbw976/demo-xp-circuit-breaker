@@ -1,0 +1,6 @@
+apiVersion: pkg.crossplane.io/v1
+kind: Provider
+metadata:
+  name: provider-bork
+spec:
+  package: ghcr.io/jbw976/provider-bork:v0.0.0-4.g5558e46

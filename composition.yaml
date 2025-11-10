@@ -1,0 +1,43 @@
+apiVersion: apiextensions.crossplane.io/v1
+kind: Composition
+metadata:
+ name: borks.bork.crossplane.io
+spec:
+  compositeTypeRef:
+    apiVersion: bork.crossplane.io/v1
+    kind: Bork
+  mode: Pipeline
+  pipeline:
+  - step: render-with-kcl
+    functionRef:
+      name: function-kcl
+    input:
+      apiVersion: krm.kcl.dev/v1beta1
+      kind: KCLInput
+      metadata:
+        name: resource
+      spec:
+        target: Resources
+        source: |
+          # Get the XR spec fields which are our user input
+          names = option("params")?.oxr?.spec?.names or [""]
+          borkVal = option("params")?.oxr?.spec?.borkValue or "2"
+          dataVal = option("params")?.oxr?.spec?.dataValue or "2"
+
+          items = [{
+            apiVersion = "bork.crossplane.io/v1alpha1"
+            kind = "BorkResource"
+            metadata = {
+              name = n
+              annotations: {
+                "krm.kcl.dev/composition-resource-name" = n
+              }
+            }
+            spec.forProvider = {
+              borkValue = borkVal
+              dataValue = dataVal
+            }
+          } for n in names]
+  - step: ready
+    functionRef:
+      name: function-auto-ready

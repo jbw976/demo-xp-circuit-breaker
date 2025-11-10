@@ -1,0 +1,11 @@
+apiVersion: bork.crossplane.io/v1
+kind: Bork
+metadata:
+  name: xr-bork
+spec:
+  dataValue: 1
+  borkValue: 2
+  names:
+  - "bork-1"
+  - "bork-2"
+  - "bork-3"
