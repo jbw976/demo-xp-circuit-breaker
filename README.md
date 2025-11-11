@@ -96,3 +96,22 @@ Let's also check the status condition that shows the XR circuit breaker opened:
 ```shell
 kubectl get bork.bork.crossplane.io/xr-bork -o json | jq '.status.conditions[] | select(.type == "Responsive")'
 ```
+
+## Clean-up
+
+Delete the XR:
+```
+kubectl delete -f xr.yaml
+```
+
+If any of the `BorkResources` are hanging around, you can patch their finalizers:
+```
+kubectl patch BorkResource/bork-1 -p '{"metadata": {"finalizers": []}}' --type=merge
+kubectl patch BorkResource/bork-2 -p '{"metadata": {"finalizers": []}}' --type=merge
+kubectl patch BorkResource/bork-3 -p '{"metadata": {"finalizers": []}}' --type=merge
+```
+
+Downgrade to Crossplane `v2.0.4`:
+```
+helm upgrade crossplane --namespace crossplane-system crossplane-stable/crossplane --set args='{"--debug"}' --version 2.0.4
+```
