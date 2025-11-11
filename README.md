@@ -46,13 +46,13 @@ Wait for the functions and providers to be installed and healthy:
 kubectl get pkg
 ```
 
-## Create a Bork XR
-
 Create the XRD and composition:
 ```shell
 kubectl apply -f xrd.yaml
 kubectl apply -f composition.yaml
 ```
+
+## Create a Bork XR
 
 Create the XR now, which will kick off a reconciliation storm!
 ```shell
